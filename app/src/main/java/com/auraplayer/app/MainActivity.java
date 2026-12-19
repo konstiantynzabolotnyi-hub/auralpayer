@@ -2,6 +2,7 @@ package com.auraplayer.app;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
