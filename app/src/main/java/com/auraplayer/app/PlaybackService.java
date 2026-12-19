@@ -40,6 +40,10 @@ public class PlaybackService extends Service {
     public void toggle() { if (player == null) return; if (player.isPlaying()) player.pause(); else player.start(); notifyPlayback(); }
     public void next() { if (!queue.isEmpty()) playAt((index + 1) % queue.size()); }
     public void previous() { if (!queue.isEmpty()) playAt((index - 1 + queue.size()) % queue.size()); }
+    public boolean hasTrack() { return player != null; }
+    public int duration() { try { return player == null ? 0 : player.getDuration(); } catch (Exception e) { return 0; } }
+    public int position() { try { return player == null ? 0 : player.getCurrentPosition(); } catch (Exception e) { return 0; } }
+    public void seekTo(int ms) { if (player != null) player.seekTo(Math.max(0, Math.min(ms, duration()))); }
     public boolean isPlaying() { return player != null && player.isPlaying(); }
     public String currentTitle() { return index >= 0 && index < titles.size() ? titles.get(index) : "Nothing playing"; }
     private PendingIntent action(String name, int code) {
